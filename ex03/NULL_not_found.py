@@ -18,4 +18,5 @@ def NULL_not_found(object: any) -> int:
         print("Fake: False", type(object))
         return 0
     else:
+        print("Type not Found")
         return 1
