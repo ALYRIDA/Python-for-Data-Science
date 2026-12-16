@@ -1,0 +1,34 @@
+from PIL import Image
+import numpy as np
+
+
+def ft_load(path: str) -> np.ndarray | None:
+    """Load an image and return its RGB array."""
+    if not isinstance(path, str) or path.strip() == "":
+        print("Error: path must be a non-empty string")
+        return None
+    if not path.lower().endswith((".jpeg", ".jpg")):
+        print("Error: file should be a .jpeg or .jpg")
+        return None
+    try:
+        with Image.open(path) as img:
+            arr = np.array(img.convert("RGB"))
+    except FileNotFoundError:
+        print(f"Error: file '{path}' not found")
+        return None
+    except Exception as e:
+        print(f"Error: cannot load image: {e}")
+        return None
+    return arr
+
+
+def main():
+    """Run sample test for ft_load."""
+    try:
+        print(ft_load("animal.jpeg"))
+    except Exception as e:
+        print(f"Error: {e}")
+
+
+if __name__ == "__main__":
+    main()
